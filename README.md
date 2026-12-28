@@ -15,12 +15,14 @@
 
 市场不附带第三方音源、账号或访问密钥。客户端通过 LX 的 `musicUrl` 接口解析播放地址，管理器不会为 LX 脚本额外提供独立搜索或歌词接口。旧版客户端可继续使用原有的脚本导入功能。
 
-## 维护索引
+## 自动更新索引
 
-使用 Node.js 20 或更新版本，无需安装依赖。
+把插件提交到 `main` 后，[GitHub Actions](https://github.com/q3cc/SPlayer-Plugins/actions/workflows/registry.yml) 自动检查语法、生成索引并运行测试。有变化时，机器人仅将 `registry.json` 提交回 `main`。拉取请求只做检查。也可以在 Actions 页面手动运行，无需另设密钥。
 
-1. 把脚本放入 `plugins/<id>.js`。标识以 `q3cc.` 开头，声明与文件名一致的 `@id`、三段数字版本 `@version` 以及现有脚本示范的元数据。每次更改脚本都应提升版本。
-2. 运行 `node scripts/registry.mjs` 生成 `registry.json`。生成器从脚本头读取元数据并对原始文件计算 SHA-256。
-3. 运行 `node scripts/registry.mjs --check` 和 `node --test`。将脚本和索引一起提交到 `main`。客户端仅从本仓库固定路径安装，并核对标识、版本、更新地址和摘要。
+1. 把脚本放到 `plugins/<id>.js`。标识以 `q3cc.` 开头，声明与文件名一致的 `@id`、三段数字版本 `@version` 以及现有脚本示范的元数据。
+2. 更新脚本时提升版本号。提交脚本即可，无需手动修改或提交索引。
+3. 检查工作流结果。若校验失败，修正脚本再推送。客户端按索引核验下载地址、标识、版本和 SHA-256。
+
+本地预检使用 Node.js 20 或更高版本，无需安装依赖。运行 `node scripts/registry.mjs`、`node scripts/registry.mjs --check` 和 `node --test`。生成器只读取头部和文件字节。
 
 客户端下载新版索引后即可发现新版本。移动版还附带发版时的管理器副本，网络不可用时可以离线安装该版本。

@@ -24,6 +24,11 @@ function entry(file) {
   }
   assert.match(metadata.id, /^q3cc\.[a-z0-9][a-z0-9._-]{0,58}$/);
   assert.match(metadata.version, /^\d{1,9}\.\d{1,9}\.\d{1,9}$/);
+  assert(metadata.name.length <= 64 && metadata.author.length <= 64, file + " 名称或作者过长");
+  assert(
+    metadata.description.length <= 512 && metadata.homepage.length <= 1024,
+    file + " 简介或主页过长",
+  );
   assert.equal(file, metadata.id + ".js");
   assert.equal(metadata.updateUrl, base + file);
   assert.equal(new URL(metadata.homepage).protocol, "https:");
@@ -35,7 +40,7 @@ const files = readdirSync(plugins, { withFileTypes: true })
   .map((file) => file.name)
   .sort();
 assert(files.length > 0 && files.length <= 128, "市场需要 1 至 128 个插件");
-const registry = { schema: 1, count: files.length, plugins: files.map(entry) };
+const registry = { schema: 1, name: "q3cc 个人源", count: files.length, plugins: files.map(entry) };
 const json = JSON.stringify(registry, null, 2) + "\n";
 const target = new URL("registry.json", root);
 if (process.argv.includes("--check")) {
