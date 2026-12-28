@@ -1,0 +1,12 @@
+{
+  "name": "q3cc-splayer-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "registry": "node scripts/registry.mjs",
+    "test": "node scripts/registry.mjs --check && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
