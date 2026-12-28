@@ -7,11 +7,11 @@
       "id": "q3cc.lx-manager",
       "name": "落雪音源管理器",
       "author": "q3cc",
-      "version": "1.1.0",
-      "description": "预置星海、幻音、溯音，独立开关。支持导入 LX 文件或链接，检查平台与音质。",
+      "version": "1.2.0",
+      "description": "点「配置」开启星海、幻音、溯音。搜索页可按「源名：平台」选择。点「管理音源」导入 LX 文件或链接。",
       "homepage": "https://github.com/q3cc/SPlayer-Plugins",
       "updateUrl": "https://raw.githubusercontent.com/q3cc/SPlayer-Plugins/main/plugins/q3cc.lx-manager.js",
-      "sha256": "d4a9bbdb8ca476ab6465f1fef6b0b7cd50cc119a7665dbd3710156a820002507"
+      "sha256": "d0731143c2e5af89f80e42922f81464f36cbe889f49513c01f77ec0bbe598549"
     }
   ]
 }
