@@ -16,6 +16,16 @@ function load(features, locale = "zh-CN") {
         locale,
         register(args) {
           assert.equal(args.sourceManager, "lx");
+          assert.deepEqual(
+            Array.from(args.lxPresets, (item) => item.key),
+            ["xinghai", "huanyin", "suyin"],
+          );
+          for (const item of args.lxPresets) {
+            assert.match(item.revision, /^[a-f0-9]{40}$/);
+            assert.match(item.sha256, /^[a-f0-9]{64}$/);
+            assert(item.platforms.includes("netease") && item.platforms.includes("qqmusic"));
+            assert(!("url" in item || "enabled" in item));
+          }
         },
         on(action, handler) {
           assert.equal(action, "inspectSources");
